@@ -44,7 +44,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 @media (max-width:640px){.card{padding:20px}}
 .card h2{font-size:20px;margin:0 0 4px}
 .hint{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.5}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.row2>*{min-width:0}
 @media (max-width:480px){.row2{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .f label{font-size:14px;font-weight:600}
@@ -61,8 +62,8 @@ select.sel:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
 .res .big-l{font-size:14px;color:#C9D1DD;margin:0}
 .res .big{font-family:'Inter Tight',sans-serif;font-size:clamp(38px,7vw,58px);font-weight:700;letter-spacing:-.03em;margin:6px 0 4px;color:var(--gold);line-height:1.05;word-break:break-word}
 .res .big-s{font-size:15px;color:#C9D1DD;margin:0 0 22px;line-height:1.5}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:480px){.tiles{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:480px){.tile{padding:12px}.tile .v{font-size:22px}.tile .l{font-size:11px}}
 .tile{background:#17263D;border-radius:10px;padding:16px}
 .tile .l{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A96A8}
 .tile .v{font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:700;margin-top:6px}
@@ -83,12 +84,15 @@ select.sel:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .step{background:var(--soft);border-radius:10px;padding:20px}
 .step b{display:block;font-family:'Inter Tight',sans-serif;font-size:17px;margin-bottom:6px}
-.step code{display:block;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;color:var(--navy);white-space:normal}
+.step code{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;color:var(--navy);white-space:normal}
 .step p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .faq{padding:0 0 64px}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{cursor:pointer;font-weight:600;font-size:16px}
 .faq details p{color:var(--muted);line-height:1.6;margin:10px 0 0;font-size:15px}
+#mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgba(15,27,45,.35);text-decoration:none;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+#mbar b{font-family:'Inter Tight',sans-serif;font-size:20px;color:var(--gold)}
+@media (max-width:900px){#mbar.show{display:flex}}
 footer{background:var(--navy);color:#8A96A8;font-size:13px}
 footer .wrap{padding-top:24px;padding-bottom:24px}
 footer a{color:#fff}
@@ -167,11 +171,11 @@ footer a{color:#fff}
         <div class="f">
           <label for="target">Healthy stock level</label>
           <div class="inp"><input id="target" inputmode="decimal" value="35"><span>days</span></div>
-          <small>A starting point for your type of business. Change it if you know better.</small>
+          <small>Default for your type of business. Change it if you know better.</small>
         </div>
         <div class="f">
-          <label for="rate">Your cost of money</label>
-          <div class="inp"><input id="rate" inputmode="decimal" value="20"><span>% / year</span></div>
+          <label for="rate">Cost of money</label>
+          <div class="inp"><input id="rate" inputmode="decimal" value="20"><span>% a year</span></div>
           <small>Your loan rate, or what the cash would earn in the bank.</small>
         </div>
       </div>
@@ -188,10 +192,10 @@ footer a{color:#fff}
   <section class="how">
     <h2>How it's calculated</h2>
     <div class="steps">
-      <div class="step"><b>1 · What actually left the shelves</b><code>Cost of goods sold = Sales × (1 − margin)</code><p>Sales at cost. This is the stock you used up last month.</p></div>
+      <div class="step"><b>1 · What left the shelves</b><code>Cost of goods sold = Sales × (1 − margin)</code><p>Sales at cost. This is the stock you used up last month.</p></div>
       <div class="step"><b>2 · Buy / sell ratio</b><code>Purchases ÷ Cost of goods sold</code><p>Around 1.0 means you replace what you sell. Above 1.0 means stock is growing every month.</p></div>
       <div class="step"><b>3 · Stock days</b><code>Stock ÷ Cost of goods sold × 30</code><p>How many days you could keep selling without buying anything.</p></div>
-      <div class="step"><b>4 · Cash stuck in stock</b><code>Stock − (Cost of goods sold × healthy days ÷ 30)</code><p>The stock you hold above a healthy level, and what it costs you each year at your cost of money.</p></div>
+      <div class="step"><b>4 · Cash stuck</b><code>Stock − (Cost of goods sold × healthy days ÷ 30)</code><p>The stock you hold above a healthy level, and what it costs you each year at your cost of money.</p></div>
     </div>
   </section>
 
@@ -202,6 +206,8 @@ footer a{color:#fff}
     <details><summary>Who made this?</summary><p>I'm Mohamad Safwat, a pharmacist with an MBA who has run his own medical distribution business since 2018. I help owner-led businesses find where profit and cash leak between sales, purchasing and stock. <a href="index.html">See my work</a>.</p></details>
   </section>
 </main>
+
+<a id="mbar" href="#out"><span>Cash stuck in stock<br><b id="mval">—</b></span><span style="font-weight:600">See result ↓</span></a>
 
 <footer>
   <div class="wrap">© 2026 Mohamad Safwat · <a href="index.html">mohamadsafwat.github.io</a> · Estimates only, not financial advice.</div>
@@ -253,6 +259,7 @@ footer a{color:#fff}
     else if(ratio>1.05) verdict='Stock is healthy today, but you bought <b>'+ratio.toFixed(2)+'</b> for every 1 you sold last month. If that repeats, it will turn into excess stock within a few months.';
     else verdict='Your totals look healthy. Totals can still hide problems: slow items balanced out by fast ones, or one branch overstocked while another runs short.';
 
+    $('mval').textContent=big;
     out.innerHTML=
       '<p class="big-l">'+head+'</p>'+
       '<div class="big">'+big+'</div>'+
@@ -281,6 +288,10 @@ footer a{color:#fff}
     $('rate').value=RATE[cur()];calc();
   });
   calc();
+  const bar=$('mbar'),form=$('calc');
+  if('IntersectionObserver' in window){let fv=false,ov=false;const u=()=>bar.classList.toggle('show',fv&&!ov);
+    new IntersectionObserver(e=>{fv=e[0].isIntersecting;u()}).observe(form);
+    new IntersectionObserver(e=>{ov=e[0].isIntersecting;u()}).observe($('out'));}
 })();
 </script>
 </body>
